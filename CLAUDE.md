@@ -17,7 +17,7 @@ foreverstillbeauty.com — the site for Forever Still Beauty, Chrissy's AI-assis
 Plain HTML + `css/`, `js/`, `images/`. No build step. Preview: `python -m http.server` in this folder. SEO notes: `SEO-SETUP-BRIEF.md`, `SEO-COMPLETED.md`, `CLIENT-SEO-STEPS.md`.
 
 ## Deploy
-Vercel, output directory `.` (the repo root is uploaded). Whether the project is git-connected (push = deploy) is **Unverified** — check the Vercel project before pushing. Because the root is uploaded, any file you add at the root becomes public (the loose PNGs there already are). Deploys need Chrissy's OK.
+Vercel, output directory `.` (the repo root is uploaded). Whether the project is git-connected (push = deploy) is **Unverified** — check the Vercel project before pushing. Because the root is uploaded, any file you add at the root becomes public (the loose PNGs there already are). `.vercelignore` (added 2026-11-28) keeps this file and the three SEO notes out of uploads — on 2026-11-28 `foreverstillbeauty.com/SEO-COMPLETED.md` was publicly served (HTTP 200); it stops being served at the next deploy. Add any new internal file there. Deploys need Chrissy's OK.
 
 ## Branches
 Both `main` (current, checked out) and `master` exist; which one Vercel builds from is **Unverified**.
