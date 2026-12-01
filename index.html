@@ -2139,6 +2139,12 @@ With 50,000+ plays on SoundCloud and growing — without ads, labels, or industr
 
     const fanGrid = document.getElementById('fanGrid');
 
+    // The testimonial grid is hidden in an HTML comment until real submissions exist (see the
+    // fan-wall section). Without it, renderFanCards threw on null and stopped this whole script,
+    // so everything below (the 3D hero particle field) never ran. Run the fan wall only when the
+    // grid is on the page. Its form keeps its current behaviour (inactive) until it can actually
+    // deliver messages: it only ever saved to the visitor's own browser. (Audit 2026-12-01)
+    if (fanGrid) {
     function renderFanCards(cards) {
       fanGrid.innerHTML = '';
       cards.forEach((c, i) => {
@@ -2168,6 +2174,7 @@ With 50,000+ plays on SoundCloud and growing — without ads, labels, or industr
       fanSubmit.style.display = 'none';
       fanThanks.style.display = 'block';
     });
+    } // end if (fanGrid)
 
     // ── 3D Hero Particle Field ─────────────────────────────────
     (function initParticles() {
