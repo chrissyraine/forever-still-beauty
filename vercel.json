@@ -4,20 +4,65 @@
   "framework": null,
   "cleanUrls": false,
   "redirects": [
-    { "source": "/almost",  "destination": "/almost.html",  "permanent": false },
-    { "source": "/sampler", "destination": "/sampler.html", "permanent": false },
-    { "source": "/samples", "destination": "/sampler.html", "permanent": false },
+    {
+      "source": "/almost",
+      "destination": "/almost.html",
+      "permanent": false
+    },
+    {
+      "source": "/sampler",
+      "destination": "/sampler.html",
+      "permanent": false
+    },
+    {
+      "source": "/samples",
+      "destination": "/sampler.html",
+      "permanent": false
+    },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "foreverstillmusic.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "foreverstillmusic.com"
+        }
+      ],
       "destination": "/listen.html",
       "permanent": false
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "www.foreverstillmusic.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.foreverstillmusic.com"
+        }
+      ],
       "destination": "/listen.html",
       "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
     }
   ]
 }
